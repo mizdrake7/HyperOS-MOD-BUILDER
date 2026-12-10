@@ -1,0 +1,34 @@
+# ==============================================================================
+# Safe Universal HyperOS Tweaks (build.prop — MediaTek & Snapdragon Devices)
+# Applied deduplicated by scripts/06_apply_mods.sh
+# ==============================================================================
+
+# Disable MIUI / Xiaomi ads, analytics & crash telemetry
+persist.sys.miui_ads_enabled=0
+persist.sys.miui.analytics.disabled=1
+ro.miui.ui.version.ad=0
+ro.com.google.ime.kb_pad_port_b=8
+persist.sys.offlinelog.kernel=false
+persist.sys.offlinelog.logcat=false
+ro.logd.size=65536
+profiler.force_disable_ulog=1
+profiler.force_disable_err_rpt=1
+logcat.live=disable
+
+# Safe ART / dex2oat tuning for MT6835 (8-core Cortex-A76/A55)
+dalvik.vm.dex2oat-threads=6
+dalvik.vm.boot-dex2oat-threads=6
+dalvik.vm.image-dex2oat-threads=4
+dalvik.vm.dex2oat-filter=speed-profile
+pm.dexopt.install=speed-profile
+pm.dexopt.bg-dexopt=speed-profile
+
+# Smooth UI & Mali-G57 rendering stability
+debug.sf.latch_unsignaled=1
+ro.surface_flinger.use_content_detection_for_refresh_rate=false
+persist.sys.scrollingcache=1
+debug.hwui.render_dirty_regions=false
+
+# Disable Google setup/checkin telemetry noise
+ro.setupwizard.mode=DISABLED
+ro.config.nocheckin=1

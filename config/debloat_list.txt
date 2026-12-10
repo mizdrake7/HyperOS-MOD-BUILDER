@@ -1,0 +1,370 @@
+# ==============================================================================
+# HyperOS 2 / 3 / 4 Universal Debloat List (All Xiaomi / Redmi / POCO Devices)
+# ==============================================================================
+# Format: One directory/APK stem or package name per line (case-sensitive match
+# against app/, priv-app/, data-app/, third-app/, overlay/, or manifest pkg).
+#
+# Phase 1 Approved Policy:
+#   - Group 1 (Google Bloatware): REMOVE
+#   - Group 2 (Xiaomi Bloatware, Ads & Telemetry): REMOVE
+#   - Group 3 (3rd-Party Preinstalled Apps): REMOVE
+#   - Group 4 (Optional / Borderline):
+#       KEPT: MiuiGallery, ExtraPhoto, DeskClock, ThemeManager,
+#             Gboard (replaced with latest APK as user app in data-app)
+#       CUT:  Notes, Weather, SoundRecorder, FileExplorer, Calculator, Joyose
+#   - Group 5 (Protected Core): NEVER REMOVED (enforced by 04_debloat.sh guards)
+#       SecurityCenter & Xiaomi Account/Cloud/FindDevice are protected unless
+#       remove_security_center=true is explicitly set.
+# ==============================================================================
+
+# --- Group 1: Google Bloatware ---
+Chrome
+Chrome-Stub
+Chrome64
+YouTube
+YTMusic
+YouTubeMusicPrebuilt
+Gmail2
+Maps
+Photos
+Drive
+Duo
+Meet
+Tachyon
+AndroidAutoStub
+AndroidAutoStubPrebuilt
+Projection
+Wellbeing
+DigitalWellbeing
+Velvet
+GoogleApp
+Assistant
+GoogleTTS
+SpeechServicesByGoogle
+GoogleDialer
+Dialer
+GoogleContacts
+Messages
+PrebuiltBugle
+Videos
+PlayBooks
+PlayGames
+Newsstand
+Magazines
+GoogleOne
+GoogleFeedback
+PartnerBookmarksProvider
+PartnerBookmarksProviderPartner
+HotwordEnrollmentOKGoogleHEXAGON
+HotwordEnrollmentXGoogleHEXAGON
+HotwordEnrollmentOKGoogleWCD9340
+HotwordEnrollmentXGoogleWCD9340
+com.android.chrome
+com.google.android.youtube
+com.google.android.apps.youtube.music
+com.google.android.gm
+com.google.android.apps.maps
+com.google.android.apps.photos
+com.google.android.apps.docs
+com.google.android.apps.tachyon
+com.google.android.projection.gearhead
+com.google.android.apps.wellbeing
+com.google.android.googlequicksearchbox
+com.google.android.tts
+com.google.android.dialer
+com.google.android.contacts
+com.google.android.apps.messaging
+com.google.android.videos
+com.google.android.apps.books
+com.google.android.apps.magazines
+com.google.android.apps.subscriptions.red
+com.google.android.feedback
+com.google.android.partnersetup.bookmarks
+com.google.audio.hearing.visualization.accessibility.scribe
+
+# --- Group 2: Xiaomi Bloatware, Ads & Telemetry ---
+msa
+MsaGlobal
+MAS
+AnalyticsCore
+MIUIDaemon
+Daemon
+MiuiDaemon
+MiuiSystemAdSolution
+MiBrowserGlobal
+MiBrowser
+Browser
+MiVideo
+MiVideoGlobal
+VideoPlayer
+MiuiVideoPlayer
+MiMusic
+Music
+MiuiMusic
+GetApps
+MiPicks
+SuperMarket
+GameCenter
+GameCenterGlobal
+SecurityAdd
+SecurityCoreAdd
+CleanMaster
+MiuiCleanMaster
+MIUICleanMasterGlobal-cleaner
+com.miui.cleaner
+MilinkOS2GlobalLite
+MiCredit
+MiCreditIn
+MiCoin
+Payment
+MiPay
+MiDrop
+ShareMe
+MiShare
+HybridPlatform
+HybridAccessory
+QuickApps
+BugReport
+MiuiBugReport
+Feedback
+MiuiFeedback
+MiSightService
+MiService
+Health
+MiHealth
+MiFitness
+Scanner
+MiuiScanner
+Compass
+MiuiCompass
+AppVault
+PersonalAssistant
+GlobalMinusScreen
+MiWallpaperCarousel
+WallpaperCarousel
+FashionGallery
+YellowPage
+MiuiYellowPage
+TranslationService
+KingsoftTranslation
+YoudaoTranslation
+XmCloudTranslation
+TouchAssistant
+UserGuide
+Manual
+VoiceAssist
+VoiceAssistOverlay
+VoiceTrigger
+Discover
+MiRecycle
+Ugd
+MiRemote
+Duokan
+CarWith
+Carlink
+MiLink
+SmartHome
+MiHome
+GuardProvider
+PocoStore
+PocoCommunity
+MiStore
+MiCommunity
+MiGlobalShop
+SimActivateService
+CatchLog
+LogManager
+com.miui.msa.global
+com.miui.analytics
+com.miui.daemon
+com.miui.systemadsolution
+com.mi.globalbrowser
+com.miui.videoplayer
+com.miui.player
+com.xiaomi.mipicks
+com.xiaomi.glgm
+com.miui.securityadd
+com.miui.cleanmaster
+com.micredit.in
+com.xiaomi.payment
+com.xiaomi.midrop
+com.miui.mishare.connectivity
+com.miui.hybrid
+com.miui.hybrid.accessory
+com.miui.bugreport
+com.miui.miservice
+com.miui.misightservice
+com.mi.health
+com.xiaomi.scanner
+com.miui.compass
+com.miui.personalassistant
+com.mi.globalminusscreen
+com.miui.android.fashiongallery
+com.miui.yellowpage
+com.miui.translationservice
+com.miui.translation.kingsoft
+com.miui.translation.youdao
+com.miui.translation.xmcloud
+com.miui.touchassistant
+com.miui.userguide
+com.miui.voiceassist
+com.miui.voiceassistoverlay
+com.miui.voicetrigger
+com.xiaomi.discover
+com.xiaomi.mirecycle
+com.xiaomi.ugd
+com.duokan.phone.remotecontroller
+com.miui.carlink
+com.xiaomi.smarthome
+com.miui.guardprovider
+com.mi.global.pocostore
+com.mi.global.pocobbs
+com.mi.global.shop
+com.xiaomi.simactivate.service
+com.miui.audiomonitor
+com.miui.audioeffect
+com.miui.misound
+
+# --- Group 3: 3rd-Party Preinstalled User Apps ---
+Facebook
+FacebookAppManager
+FacebookInstaller
+FacebookServices
+LinkedIn
+AmazonShopping
+AmazonAppManager
+AmazonKindle
+Audible
+Netflix
+NetflixActivation
+TikTok
+WPSOffice
+WpsLite
+Opera
+OperaMax
+Spotify
+MicrosoftOffice
+MicrosoftWord
+MicrosoftExcel
+MicrosoftPowerPoint
+MicrosoftOutlook
+OneDrive
+Booking
+Temu
+AliExpress
+Flipboard
+TripAdvisor
+CapCut
+SwiftKey
+IndusAppstore
+SogouInput
+RaidShadowLegends
+Solitaire
+Mahjong
+BubbleShooter
+JewelsBlast
+BlockPuzzle
+TileTrip
+JunesJourney
+com.facebook.katana
+com.facebook.orca
+com.facebook.appmanager
+com.facebook.services
+com.facebook.system
+com.linkedin.android
+com.amazon.mshop.android.shopping
+com.amazon.mshop.android
+com.amazon.appmanager
+com.amazon.kindle
+com.amazon.mp3
+com.amazon.fv
+com.amazon.venezia
+com.audible.application
+com.netflix.mediaclient
+com.netflix.partner.activation
+com.zhiliaoapp.musically
+cn.wps.moffice_eng
+cn.wps.xiaomi.abroad.lite
+com.opera.browser
+com.opera.max.oem
+com.opera.preinstall
+com.spotify.music
+com.microsoft.office.officehubrow
+com.microsoft.office.word
+com.microsoft.office.excel
+com.microsoft.office.powerpoint
+com.microsoft.office.outlook
+com.microsoft.skydrive
+com.booking
+com.einnovation.temu
+com.alibaba.aliexpresshd
+com.flipboard.app
+com.flipboard.boxer.app
+com.tripadvisor.tripadvisor
+com.lemon.lvoverseas
+com.touchtype.swiftkey
+com.indus.appstore
+com.sohu.inputmethod.sogou.xiaomi
+com.plarium.raidlegends
+com.tripledot.solitaire
+com.vitastudio.mahjong
+com.soulcompany.bubbleshooter.relaxing
+com.sukhavati.gotoplaying.bubble.bubbleshooter.mint
+com.jewelsblast.ivygames.adventure.free
+com.block.puzzle.game.hippo.mi
+com.block.juggle
+com.oakever.tiletrip
+net.wooga.junes_journey_hidden_object_mystery_game
+com.crazy.juicer.xm
+com.fugo.wow
+com.funtomic.matchmasters
+com.gameduell.tarot
+com.nf.snake
+com.imdb.mobile
+com.infraware.polarisoffice5
+com.moomoo.trade
+com.mygalaxy
+com.skype.raider
+com.singtel.mysingtel
+de.autodoc.gmbh
+com.bitdefender.security
+com.blurb.checkout
+com.cnn.mobile.android.phone.edgepanel
+com.sec.android.app.withtv
+com.vlingo.midas
+
+# --- Group 4: Borderline Apps (Approved Cuts; Gallery, Clock, Themes, Gboard kept) ---
+Notes
+MiNotes
+Weather
+MiuiWeather
+SoundRecorder
+Recorder
+FileExplorer
+MiFileManager
+Calculator
+MiuiCalculator
+Joyose
+com.miui.notes
+com.miui.weather2
+com.android.soundrecorder
+com.mi.android.globalFileexplorer
+com.miui.calculator
+com.xiaomi.joyose
+
+# --- HyperOS 3 & 4 Optional AI / Telemetry / Cross-Device Bloat (Commented Opt-In) ---
+# Core Google (GMS/Play), Xiaomi Dialer (Contacts/InCallUI/TeleService), and MiuiSystemUI
+# remain strictly protected by hardcoded guards in scripts/04_debloat.sh.
+# Uncomment any entries below if you want them removed on HyperOS 3/4 builds:
+# com.miui.ai.asr
+# com.xiaomi.aicr
+# com.xiaomi.aiasst.vision
+# com.xiaomi.hyperos.ai
+# com.miui.voiceassist
+# com.xiaomi.mirecycle
+# com.xiaomi.mirror
+# com.milink.service
+# com.xiaomi.continuity
+# com.miui.tsmclient
+# com.xiaomi.metoknlp
+

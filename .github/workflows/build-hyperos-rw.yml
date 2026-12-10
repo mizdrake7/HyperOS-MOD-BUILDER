@@ -1,0 +1,153 @@
+name: Build HyperOSLite EXT4-RW ROM (All Xiaomi Devices / HyperOS 2-4)
+
+on:
+  workflow_dispatch:
+    inputs:
+      rom_url:
+        description: "Direct download URL to Xiaomi HyperOS Fastboot .tgz or OTA .zip"
+        required: true
+        type: string
+      rw_mode:
+        description: "Convert EROFS dynamic partitions to compatible EXT4 RW"
+        required: false
+        default: true
+        type: boolean
+      vendor_dlkm_extra_mb:
+        description: "Extra writable headroom (MB) reserved for vendor_dlkm (AnyKernel3-ready)"
+        required: false
+        default: "128"
+        type: string
+      debloat_enabled:
+        description: "Apply config/debloat_list.txt with Core Google & Xiaomi Dialer guards"
+        required: false
+        default: true
+        type: boolean
+      remove_security_center:
+        description: "Opt-in: Remove SecurityCenter + Xiaomi Account/Cloud/FindDevice chain"
+        required: false
+        default: false
+        type: boolean
+      install_vanadium:
+        description: "Install GrapheneOS Vanadium WebView + dynamic-cert overlay"
+        required: false
+        default: true
+        type: boolean
+      install_via_browser:
+        description: "Replace Chrome & Mi Browser with Via Browser Global (mark.via.gp)"
+        required: false
+        default: true
+        type: boolean
+      via_apk_url:
+        description: "Optional custom URL for Via Browser APK"
+        required: false
+        default: ""
+        type: string
+      install_gboard_user:
+        description: "Install latest Gboard APK as removable user app (product/data-app)"
+        required: false
+        default: true
+        type: boolean
+      gboard_apk_url:
+        description: "Optional custom URL for Gboard arm64 APK"
+        required: false
+        default: ""
+        type: string
+      install_ui_sounds:
+        description: "Replace UI sounds from UI.zip"
+        required: false
+        default: true
+        type: boolean
+      ui_sounds_zip_url:
+        description: "Optional URL for UI.zip (falls back to ./UI.zip or ./prebuilts/UI.zip)"
+        required: false
+        default: ""
+        type: string
+      install_custom_kernel:
+        description: "Integrate custom kernel zip (optional; set false if no kernel for your device)"
+        required: false
+        default: true
+        type: boolean
+      kernel_zip_url:
+        description: "Optional URL for device kernel zip (falls back to ./prebuilts/ or bundled zip)"
+        required: false
+        default: ""
+        type: string
+      apply_mods:
+        description: "Apply ODEX-preserving framework signature patch + props_tweaks.prop"
+        required: false
+        default: true
+        type: boolean
+      output_format:
+        description: "Output archive format"
+        required: false
+        default: "tgz"
+        type: choice
+        options:
+          - tgz
+          - zip
+
+jobs:
+  build-hyperos-rw:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 180
+    env:
+      ROM_URL: ${{ inputs.rom_url }}
+      RW_MODE: ${{ inputs.rw_mode }}
+      VENDOR_DLKM_EXTRA_MB: ${{ inputs.vendor_dlkm_extra_mb }}
+      DEBLOAT_ENABLED: ${{ inputs.debloat_enabled }}
+      REMOVE_SECURITY_CENTER: ${{ inputs.remove_security_center }}
+      INSTALL_VANADIUM: ${{ inputs.install_vanadium }}
+      INSTALL_VIA_BROWSER: ${{ inputs.install_via_browser }}
+      VIA_APK_URL: ${{ inputs.via_apk_url }}
+      INSTALL_GBOARD_USER: ${{ inputs.install_gboard_user }}
+      GBOARD_APK_URL: ${{ inputs.gboard_apk_url }}
+      INSTALL_UI_SOUNDS: ${{ inputs.install_ui_sounds }}
+      UI_SOUNDS_ZIP_URL: ${{ inputs.ui_sounds_zip_url }}
+      INSTALL_CUSTOM_KERNEL: ${{ inputs.install_custom_kernel }}
+      KERNEL_ZIP_URL: ${{ inputs.kernel_zip_url }}
+      APPLY_MODS: ${{ inputs.apply_mods }}
+      OUTPUT_FORMAT: ${{ inputs.output_format }}
+      UPLOAD_ENABLED: "true"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Make scripts executable
+        run: chmod +x scripts/*.sh build_local.sh
+
+      - name: Stage 00 — Setup Ubuntu 26.04 toolchain & external binaries
+        run: ./scripts/00_setup_env.sh
+
+      - name: Stage 01 — Download & extract HyperOS Fastboot ROM
+        run: ./scripts/01_download_extract.sh
+
+      - name: Stage 02 — Unpack super.img & capture lpdump geometry
+        run: ./scripts/02_unpack_super.sh
+
+      - name: Stage 03 — Convert EROFS dynamic partitions to EXT4 RW
+        run: ./scripts/03_erofs_to_ext4_rw.sh
+
+      - name: Stage 04 — Debloat & enforce Core Google / Xiaomi Dialer protection
+        run: ./scripts/04_debloat.sh
+
+      - name: Stage 05 — Install Vanadium WebView, Via Browser, Gboard & UI.zip sounds
+        run: ./scripts/05_install_vanadium_via_ui.sh
+
+      - name: Stage 05b — Integrate AirStorm kernel & dual-stage modules
+        run: ./scripts/05b_integrate_kernel.sh
+
+      - name: Stage 06 — Apply ODEX-preserving mods & build.prop tweaks
+        run: ./scripts/06_apply_mods.sh
+
+      - name: Stage 07 — Patch dual-location fstab.* & disable vbmeta verity/verification
+        run: ./scripts/07_patch_fstab_vbmeta.sh
+
+      - name: Stage 08 — Resize EXT4 images, repack Virtual A/B super.img & generate flash scripts
+        run: ./scripts/08_repack_ext4_super.sh
+
+      - name: Stage 08b — Run 12-point pre-package safety audit
+        run: ./scripts/08b_audit_rom.sh
+
+      - name: Stage 09 — Package flashable archive & upload to sendit.sh
+        run: ./scripts/09_package_upload.sh
