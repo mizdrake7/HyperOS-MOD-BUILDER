@@ -1,0 +1,24 @@
+# Build workspaces, compiled tools, and output archives
+work/
+out/
+tools/
+
+# Large ROM archives & raw images
+*.tgz
+*.tar.gz
+*.img
+*.raw
+*.bin
+*ota_full*.zip
+*fastboot*.zip
+
+# Downloaded APKs & JARs
+*.apk
+*.jar
+
+# Logs & Python caches
+*.log
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
